@@ -13,14 +13,14 @@ mongoose.connect(uri)
   .then(() => console.log('Connected to MongoDB'))
   .catch(err => console.error('Failed to connect to MongoDB', err))
 
-// Get all todos
+
 app.get('/get', (req, res) => {
   TodoModel.find()
     .then(result => res.json(result))
     .catch(err => res.status(500).json({ error: 'Failed to fetch tasks' }))
 })
 
-// Add a todo
+// todo add 
 app.post('/add', (req, res) => {
   const task = req.body.task
   TodoModel.create({ task: task })
@@ -28,7 +28,7 @@ app.post('/add', (req, res) => {
     .catch(err => res.status(500).json({ error: 'Failed to add task' }))
 })
 
-// Delete a todo
+// Delete 
 app.delete('/delete/:id', (req, res) => {
   const { id } = req.params
   TodoModel.findByIdAndDelete(id)
